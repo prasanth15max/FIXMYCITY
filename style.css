@@ -7,7 +7,69 @@
 /* =========================
    TOP HEADER (single clean block)
 ========================= */
-.topbar{
+.topbar{  
+  /* 1. Fix Topbar Layout & TN Map Aspect Ratio */
+.topbar {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: 15px 4vw !important;
+  min-height: 140px !important;
+  gap: 20px !important;
+}
+
+.topbar .gov {
+  flex: 0 1 auto !important;
+  min-width: fit-content !important;
+}
+
+.topbar .gov-image {
+  width: 120px !important;
+  height: 100px !important;
+  object-fit: contain !important; /* Prevents map from being cut off */
+  background: rgba(255, 255, 255, 0.1);
+  padding: 4px;
+  border-radius: 8px;
+}
+
+/* 2. Center the Title Properly */
+.topbar .center-title {
+  position: static !important; /* Removes absolute overlap issues */
+  transform: none !important;
+  flex: 2 !important;
+  text-align: center !important;
+}
+
+.topbar .cm {
+  flex: 0 1 auto !important;
+  justify-content: flex-end !important;
+}
+
+/* 3. Global Content Alignment */
+.view.on {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  width: 100% !important;
+}
+
+.sec, .hero, .art {
+  width: 100% !important;
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+}
+
+/* 4. Responsive Fixes */
+@media (max-width: 900px) {
+  .topbar {
+    flex-direction: column !important;
+    height: auto !important;
+    text-align: center !important;
+  }
+  .topbar .cm {
+    justify-content: center !important;
+  }
+}
   position:relative;isolation:isolate;
   display:flex;justify-content:space-between;align-items:center;gap:24px;
   width:100%;min-height:170px;
